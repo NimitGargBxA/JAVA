@@ -3,7 +3,7 @@ package src.IO;
 import java.io.IOException;
 import java.util.Scanner;
 
-public class p2 {
+public class P2 {
     public static int readMethod() throws IOException {
         int asc = System.in.read();
         if (asc == '\r' && asc == '\n') {

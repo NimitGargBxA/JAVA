@@ -2,7 +2,7 @@ package IO;
 
 import java.io.IOException;
 
-public class p1 {
+public class P1 {
     public static void main(String[] args) throws IOException {
         System.out.println("Enter 1st character:");
         int var = System.in.read();

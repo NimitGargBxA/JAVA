@@ -43,10 +43,10 @@ public class Basics {
     public static void main(String[] args) {
 //        Here we are not passing the types but still it won't show any error here
 //        Because It doesn't know which type to consider so it avoids type safety
-//        List user = new ArrayList();
-//        user.add("AF");
-//        user.add(12);
-//        System.out.println(user); // Output: [AF, 12]
+        List user = new ArrayList();
+        user.add("AF");
+        user.add(12);
+        System.out.println(user); // Output: [AF, 12]
 
         List<Student> students = new ArrayList<>();
         Student s1 = new Student(1, "abc", 30);

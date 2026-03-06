@@ -1,54 +1,55 @@
 package Library_Management_System;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
 class Book {
-    private String name;
+    private final String name;
     private Boolean isIssued = false;
-    private int noOfPages;
+    private final int noOfPages;
 
-    Book(String name, int noOfPages){
+    Book(String name, int noOfPages) {
         this.name = name;
         this.noOfPages = noOfPages;
     }
 
-    String getName(){
+    String getName() {
         return name;
     }
 
-    int getNoOfPages(){
+    int getNoOfPages() {
         return noOfPages;
     }
 
-    Boolean getIsIssued(){
+    Boolean getIsIssued() {
         return isIssued;
     }
 
-    void setIsIssued(){
+    void setIsIssued() {
         this.isIssued = true;
     }
 
-    void setIsReturned(){
+    void setIsReturned() {
         this.isIssued = false;
     }
 }
 
 class Library {
     static private int noOfBooks = 0;
-    static private ArrayList<Book> books = new ArrayList<Book>();
+    static private final ArrayList<Book> books = new ArrayList<Book>();
 
-    void addBook(Book b){
+    void addBook(Book b) {
         books.add(b);
         noOfBooks++;
     }
 
-    int getNoOfBooks(){
+    int getNoOfBooks() {
         return noOfBooks;
     }
 
-    ArrayList<Book> getBooks(){
+    ArrayList<Book> getBooks() {
         return books;
     }
 }
@@ -57,19 +58,19 @@ class Student {
     private int studentId;
     private String studentName;
 
-    void setStudentId(int id){
+    void setStudentId(int id) {
         this.studentId = id;
     }
 
-    void setStudentname(String name){
+    void setStudentname(String name) {
         this.studentName = name;
     }
 
-    int getStudentId(){
+    int getStudentId() {
         return studentId;
     }
 
-    String getStudentname(){
+    String getStudentname() {
         return studentName;
     }
 }
@@ -79,7 +80,7 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         Library l = new Library();
 
-        while(true) {
+        while (true) {
             System.out.println("\nWelcome to Library Management System");
             System.out.println("Enter any option from below Menu: ");
             System.out.println("--------------------------------------");
@@ -92,7 +93,7 @@ public class Main {
             Map<Book, Student> logs = new HashMap<>();
             int choice = sc.nextInt();
 
-            switch (choice){
+            switch (choice) {
                 case 1:
                     System.out.println("Enter Book Details: ");
                     System.out.print("Name of the book: ");
@@ -115,7 +116,7 @@ public class Main {
                     s.setStudentname(studentName);
 
                     ArrayList<Book> books = l.getBooks();
-                    if(books.isEmpty()){
+                    if (books.isEmpty()) {
                         System.out.println("No books available to issue.");
                         break;
                     }
@@ -126,9 +127,9 @@ public class Main {
                     }
                     System.out.print("Enter book no to issue: ");
                     int bookId = sc.nextInt();
-                    if(bookId >= 0 && bookId < books.size()){
+                    if (bookId >= 0 && bookId < books.size()) {
                         Book findBook = books.get(bookId);
-                        if(findBook.getIsIssued()) {
+                        if (findBook.getIsIssued()) {
                             System.out.println("Book is already Issued.");
                         } else {
                             logs.put(findBook, s);
@@ -142,21 +143,21 @@ public class Main {
 
                 case 3:
                     books = l.getBooks();
-                    if(books.isEmpty()){
+                    if (books.isEmpty()) {
                         System.out.println("No books available to return.");
                         break;
                     }
                     System.out.println("Issued Books:");
                     for (int i = 0; i < books.size(); i++) {
-                        if(books.get(i).getIsIssued()){
+                        if (books.get(i).getIsIssued()) {
                             System.out.println(i + ". " + books.get(i).getName());
                         }
                     }
                     System.out.print("Enter book no to return: ");
                     int returnId = sc.nextInt();
-                    if(returnId >= 0 && returnId < books.size()){
+                    if (returnId >= 0 && returnId < books.size()) {
                         Book returnBook = books.get(returnId);
-                        if(returnBook.getIsIssued()) {
+                        if (returnBook.getIsIssued()) {
                             returnBook.setIsReturned();
                             System.out.println("Book returned successfully.");
                         } else {
@@ -173,7 +174,7 @@ public class Main {
 
                 case 5:
                     books = l.getBooks();
-                    if(books.isEmpty()){
+                    if (books.isEmpty()) {
                         System.out.println("No books in the library.");
                     } else {
                         System.out.println("Books in Library:");

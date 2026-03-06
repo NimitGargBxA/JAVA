@@ -1,22 +1,7 @@
-package PracticeQuestions;
+package Streams;
 
 import java.util.*;
 import java.util.stream.Collectors;
-
-class Employee {
-    String name;
-    String department;
-
-    Employee(String name, String department) {
-        this.name = name;
-        this.department = department;
-    }
-
-    @Override
-    public String toString() {
-        return name;
-    }
-}
 
 public class StreamsPractice {
     static void main(String[] args) {
@@ -148,17 +133,24 @@ public class StreamsPractice {
 
         System.out.println("------------------------------------------------");
 
-        List<Employee> employees = Arrays.asList(
-                new Employee("Alice", "HR"),
-                new Employee("Bob", "IT"),
-                new Employee("Charlie", "HR"),
-                new Employee("David", "Finance"),
-                new Employee("Eve", "IT"));
+        List<Employees> employees = Arrays.asList(
+                new Employees("Alice", "HR"),
+                new Employees("Bob", "IT"),
+                new Employees("Charlie", "HR"),
+                new Employees("David", "Finance"),
+                new Employees("Eve", "IT"));
 
-        Map<String, List<Employee>> grouped = employees.stream()
+        Map<String, List<Employees>> grouped = employees.stream()
                 .collect(Collectors.groupingBy((emp) -> emp.department));
 
         System.out.println("Employees grouped by department: " + grouped);
+
+        System.out.println("------------------------------------------------");
+
+        Map<String, Employees> convertToMap = employees.stream().collect(Collectors.toMap(
+                Employees::getName,
+                emp -> emp));
+        System.out.println("Employees converted to Map: " + convertToMap);
 
         System.out.println("------------------------------------------------");
 
@@ -183,5 +175,36 @@ public class StreamsPractice {
                         System.out.println(n + ":" + Thread.currentThread().getName()));
 
         System.out.println("------------------------------------------------");
+
+        List<Employe> employes = Arrays.asList(
+                new Employe("Alice", "HR", 50000),
+                new Employe("Bob", "IT", 70000),
+                new Employe("Charlie", "IT", 80000),
+                new Employe("David", "Finance", 60000),
+                new Employe("Eve", "HR", 55000)
+        );
+
+        Optional<Map.Entry<String, Double>> result =
+                employes.stream()
+                        .collect(Collectors.groupingBy(
+                                Employe::getDepartment,
+                                Collectors.averagingDouble(Employe::getSalary)
+                        )).entrySet().stream().max(Map.Entry.comparingByValue());
+
+        result.ifPresent(e ->
+                System.out.println(
+                        "Department with highest average salary: "
+                                + e.getKey() + " -> " + e.getValue()
+                )
+        );
+
+        List<String> sentences = Arrays.asList(
+                "java streams are powerful",
+                "streams can simplify code",
+                "code with streams is elegant"
+        );
+
+        String.join(" ", sentences);
+
     }
 }

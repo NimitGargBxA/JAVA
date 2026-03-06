@@ -39,10 +39,6 @@ class HashMapCustom {
     }
 }
 
-class Cache {
-
-}
-
 public class CacheManagementSystem {
     public static void main(String[] args) {
         HashMapCustom h = new HashMapCustom();

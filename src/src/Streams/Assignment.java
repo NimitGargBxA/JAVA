@@ -3,127 +3,12 @@ package Streams;
 import java.util.*;
 import java.util.stream.Collectors;
 
-class Laptop {
-    private int RAM;
-    private int graphicCardCapacity;
-    private String model;
-    private int hardDiskSize;
-    private Date manufacturingDate;
-
-    Laptop(int RAM, int graphicCardCapacity, String model, int hardDiskSize, Date manufacturingDate) {
-        this.RAM = RAM;
-        this.graphicCardCapacity = graphicCardCapacity;
-        this.model = model;
-        this.hardDiskSize = hardDiskSize;
-        this.manufacturingDate = manufacturingDate;
-    }
-
-    public int getRAM() {
-        return RAM;
-    }
-
-    public int getGraphicCardCapacity() {
-        return graphicCardCapacity;
-    }
-
-    public String getModel() {
-        return model;
-    }
-
-    public int getHardDiskSize() {
-        return hardDiskSize;
-    }
-
-    public Date getManufacturingDate() {
-        return manufacturingDate;
-    }
-
-    // Setters
-    public void setRAM(int RAM) {
-        this.RAM = RAM;
-    }
-
-    public void setGraphicCardCapacity(int graphicCardCapacity) {
-        this.graphicCardCapacity = graphicCardCapacity;
-    }
-
-    public void setModel(String model) {
-        this.model = model;
-    }
-
-    public void setHardDiskSize(int hardDiskSize) {
-        this.hardDiskSize = hardDiskSize;
-    }
-
-    public void setManufacturingDate(Date manufacturingDate) {
-        this.manufacturingDate = manufacturingDate;
-    }
-}
-
-class Employee {
-    private final String name;
-    private final String department;
-    private final String gender;
-
-    Employee(String name, String department, String gender) {
-        this.name = name;
-        this.department = department;
-        this.gender = gender;
-    }
-
-    String getName() {
-        return name;
-    }
-
-    String getDepartment() {
-        return department;
-    }
-
-    String getGender() {
-        return gender;
-    }
-}
-
-class Department {
-    private final String name;
-    private final List<Employee> employees;
-
-    Department(String name, List<Employee> employees) {
-        this.name = name;
-        this.employees = employees;
-    }
-
-    String getName() {
-        return name;
-    }
-
-    List<Employee> getEmployees() {
-        return employees;
-    }
-}
-
 public class Assignment {
     public static void main(String[] args) {
-        Employee e1 = new Employee("ABC", "IT", "M");
-        Employee e2 = new Employee("DEF", "HR", "F");
-        Employee e3 = new Employee("AHI", "IT", "M");
-        Employee e4 = new Employee("JKL", "HR", "F");
-        Employee e5 = new Employee("ANO", "SALES", "M");
-        Employee e6 = new Employee("BML", "IT", "F");
-        Employee e7 = new Employee("LNB", "HR", "M");
-        Employee e8 = new Employee("ONO", "SALES", "F");
-        Employee e9 = new Employee("AMI", "IT", "M");
-        Employee e10 = new Employee("JWDL", "HR", "F");
-        Employee e11 = new Employee("ANEEO", "SALES", "M");
-
-        Department it = new Department("IT", Arrays.asList(e1, e3, e7, e9));
-        Department hr = new Department("HR", Arrays.asList(e2, e4, e6, e8));
-        Department sales = new Department("SALES", Arrays.asList(e5, e10, e11));
-
-        List<Department> departments = Arrays.asList(it, hr, sales);
+        List<Department> departments = getDepartments();
 
         List<Employee> allEmployees = departments.stream()
-                .flatMap(d -> d.getEmployees().stream())
+                .flatMap(d -> d.employees().stream())
                 .toList();
 
         for (Employee e : allEmployees) {
@@ -208,5 +93,26 @@ public class Assignment {
 
         System.out.println("-------------------------------------");
 
+    }
+
+    private static List<Department> getDepartments() {
+        Employee e1 = new Employee("ABC", "IT", "M");
+        Employee e2 = new Employee("DEF", "HR", "F");
+        Employee e3 = new Employee("AHI", "IT", "M");
+        Employee e4 = new Employee("JKL", "HR", "F");
+        Employee e5 = new Employee("ANO", "SALES", "M");
+        Employee e6 = new Employee("BML", "IT", "F");
+        Employee e7 = new Employee("LNB", "HR", "M");
+        Employee e8 = new Employee("ONO", "SALES", "F");
+        Employee e9 = new Employee("AMI", "IT", "M");
+        Employee e10 = new Employee("JWDL", "HR", "F");
+        Employee e11 = new Employee("ANEEO", "SALES", "M");
+
+        Department it = new Department("IT", Arrays.asList(e1, e3, e7, e9));
+        Department hr = new Department("HR", Arrays.asList(e2, e4, e6, e8));
+        Department sales = new Department("SALES", Arrays.asList(e5, e10, e11));
+
+        List<Department> departments = Arrays.asList(it, hr, sales);
+        return departments;
     }
 }
